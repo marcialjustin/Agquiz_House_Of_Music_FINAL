@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
-import { api } from '../../../services/api.js';
+import { api } from '../../services/api.js';
 import './overviewpage.css';
 
 const peso = n => `₱${Number(n).toLocaleString('en-PH')}`;

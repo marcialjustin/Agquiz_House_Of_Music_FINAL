@@ -1,0 +1,38 @@
+.sd { box-sizing: border-box; width: 100%; padding: 32px 40px; color: #1c2456; }
+.sd__header, .sd__sectionhead { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.sd__header h1, .sd__sectionhead h2 { margin: 0; font-weight: 800; }
+.sd__header h1 { font-size: 1.75rem; }
+.sd__sectionhead h2 { font-size: 1.15rem; }
+.sd__eyebrow { margin: 0 0 5px; color: #9a9aaa; font-size: .7rem; font-weight: 800; letter-spacing: .08em; }
+.sd__sub { margin: 6px 0 0; color: #77788a; font-size: .9rem; }
+.sd__button { flex: 0 0 auto; padding: 10px 18px; border-radius: 8px; background: #f5c842; color: #1c2456; font-size: .85rem; font-weight: 700; text-decoration: none; }
+.sd__button:hover { background: #e0b430; }
+.sd__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0; }
+.sd__stat, .sd__section { border: 1px solid #f0ebe2; border-radius: 12px; background: #fff; }
+.sd__stat { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; }
+.sd__stat span { color: #77788a; font-size: .82rem; }
+.sd__stat strong { font-size: 1.6rem; }
+.sd__section { padding: 22px 24px; }
+.sd__sectionhead { margin-bottom: 16px; }
+.sd__textlink { color: #1c2456; font-size: .82rem; font-weight: 700; text-decoration: none; }
+.sd__textlink:hover { text-decoration: underline; }
+.sd__lesson { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 9px; background: #fffbe6; }
+.sd__date { display: flex; min-width: 46px; flex-direction: column; align-items: center; }
+.sd__date span { color: #9a9aaa; font-size: .65rem; font-weight: 800; text-transform: uppercase; }
+.sd__date strong { font-size: 1.5rem; }
+.sd__lessoninfo { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
+.sd__lessoninfo strong { font-size: .9rem; }
+.sd__lessoninfo span { color: #77788a; font-size: .78rem; }
+.sd__badge { padding: 5px 10px; border: 1px solid #d8c8b4; border-radius: 6px; font-size: .72rem; font-weight: 700; }
+.sd__badge--paid { border-color: #1c2456; }
+.sd__badge--unpaid { color: #8a5b00; }
+.sd__empty, .sd__muted { padding: 16px; color: #77788a; font-size: .88rem; }
+.sd__alert { color: #991b1b; font-size: .88rem; }
+@media (max-width: 650px) {
+  .sd { padding: 24px 18px; }
+  .sd__header { align-items: flex-start; flex-direction: column; }
+  .sd__stats { grid-template-columns: 1fr; }
+  .sd__section { padding: 18px 14px; }
+  .sd__lesson { align-items: flex-start; flex-wrap: wrap; }
+  .sd__badge { margin-left: 62px; }
+}

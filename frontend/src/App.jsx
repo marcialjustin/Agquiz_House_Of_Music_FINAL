@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import LandingPage from './pages/landingpage/landingpage.jsx';
 import AuthPage from './pages/authentication/authpage.jsx';
 import AdminLayout from './pages/admin/adminlayout.jsx';
-import OverviewPage from './pages/admin/overview/overviewpage.jsx';
+import OverviewPage from './pages/overview/overviewpage.jsx';
 import BandBookingsPage from './pages/admin/bandbookingpage/bandbooking.jsx';
 import CoachSchedulesPage from './pages/admin/schedules/coachSchedules.jsx';
 import PaymentsPage from './pages/admin/payments/paymentsPage.jsx';

@@ -44,7 +44,7 @@ exports.isAtLeast48HoursAhead = (date, time, now = new Date()) =>
   manilaDateTimeToEpoch(`${date} ${time}:00`) - now.getTime() >= 48 * 60 * 60 * 1000;
 
 exports.isFutureManilaDateTime = (dateTime, now = new Date()) =>
-  manilaDateTimeToEpoch(dateTime) > now.getTime();conr
+  manilaDateTimeToEpoch(dateTime) > now.getTime();
 
 exports.isInRescheduleReminderWindow = (dateTime, now = new Date()) => {
   const hoursUntil = manilaDateTimeToEpoch(dateTime) - now.getTime();

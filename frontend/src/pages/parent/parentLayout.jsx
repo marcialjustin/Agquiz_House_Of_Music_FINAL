@@ -3,7 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { getSession, logout } from '../../services/auth.js';
 import LogoutConfirmation from '../../components/LogoutConfirmation.jsx';
 import AccountProfileDialog from '../../components/AccountProfileDialog.jsx';
-import ParentNotifications from './notifications/ParentNotifications.jsx';
+import ParentNotifications from './notification/ParentNotifications.jsx';
 import './parentLayout.css';
 
 const NAV = [
