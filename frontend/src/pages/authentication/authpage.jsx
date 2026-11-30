@@ -3,10 +3,10 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { login, signup, saveSession, ROLE_HOME } from '../../services/auth.js';
 import './authpage.css';
 
-const BG_IMAGE = '/images/loginsignupimage.png';
-const PANEL_IMAGE = '/images/forloginpage.jpg';
+const BG_IMAGE = '/images/loginsignupimage.png';          
+const PANEL_IMAGE = '/images/forloginpage.jpg';  
 
-const ROLES = [['student', 'Student']];
+const ROLES = [['student', 'Student'], ['parent', 'Parent']];
 const EMPTY = { firstName: '', lastName: '', email: '', password: '', confirm: '' };
 
 const ICONS = {
@@ -82,6 +82,7 @@ const validateSignup = f => {
   return e;
 };
 
+// Hands the image paths above to the CSS
 const imageVars = {
   '--auth-bg': BG_IMAGE
     ? `linear-gradient(rgba(18,23,53,.35),rgba(18,23,53,.35)), url("${BG_IMAGE}") center/cover no-repeat`
@@ -101,6 +102,7 @@ export default function AuthPage() {
     document.title = mode === 'signup' ? 'Sign Up · RemDrumStudio' : 'Log In · RemDrumStudio';
   }, [mode]);
 
+  // ---- Log in ----
   const [lf, setLf] = useState({ email: '', password: '' });
   const [remember, setRemember] = useState(true);
   const [lError, setLError] = useState('');
@@ -115,7 +117,7 @@ export default function AuthPage() {
     try {
       const res = await login(lf.email, lf.password);
       saveSession(res, remember);
-      await new Promise(r => setTimeout(r, 600));
+      await new Promise(r => setTimeout(r, 600)); // brief delay so the spinner is visible
       home(res);
     } catch (err) {
       setLError(err.message);
@@ -124,6 +126,7 @@ export default function AuthPage() {
     }
   };
 
+  // ---- Sign up ----
   const [role, setRole] = useState('student');
   const [sf, setSf] = useState(EMPTY);
   const [sErrors, setSErrors] = useState({});
@@ -147,6 +150,7 @@ export default function AuthPage() {
         password: sf.password
       });
       await new Promise(r => setTimeout(r, 600));
+      // Don't log them in — send them to login with a success notice
       navigate('/login', {
         state: { signupSuccess: `Account created! Log in as ${sf.firstName.trim()} to continue.` }
       });
@@ -160,6 +164,7 @@ export default function AuthPage() {
   return (
     <main className="auth" style={imageVars}>
       <div className={`auth__card ${mode === 'signup' ? 'is-signup' : ''} ${lBusy || sBusy ? 'auth__card--loading' : ''}`}>
+        {/* Log in form (left) */}
         <section className={`auth__pane auth__pane--login ${mode === 'login' ? 'on' : ''}`}>
           <Link to="/" className="auth__back"><Icon name="back" className="" /> Back to home</Link>
           <Logo />
@@ -187,6 +192,7 @@ export default function AuthPage() {
           <p className="auth__switch">New to the studio? <button type="button" onClick={() => go('/signup')}>Create an account</button></p>
         </section>
 
+        {/* Sign up form (right) */}
         <section className={`auth__pane auth__pane--signup ${mode === 'signup' ? 'on' : ''}`}>
           <h1 className="auth__title">Create your account</h1>
           <p className="auth__sub">Join RemDrumStudio and start your musical journey.</p>
@@ -214,6 +220,7 @@ export default function AuthPage() {
           <p className="auth__switch">Already have an account? <button type="button" onClick={() => go('/login')}>Log In</button></p>
         </section>
 
+        {/* Gliding navy panel */}
         <aside className="auth__panel">
           <div className={`auth__ptxt ${mode === 'login' ? 'on' : ''}`}>
             <h2>New to the studio?</h2>
