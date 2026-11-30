@@ -1,0 +1,320 @@
+.cs {
+  padding: 0; width: 100%; box-sizing: border-box;
+  display: flex; flex-direction: column;
+  min-width: 0;
+}
+
+.cs h1 { font-size: 1.75rem; font-weight: 800; color: #1c2456; margin: 0; letter-spacing: -.02em; }
+.cs__sub { margin: 4px 0 0; color: #6b7494; font-size: .88rem; }
+
+/* ── Header row ── */
+.cs__head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 20px; margin-bottom: 16px; flex: none; flex-wrap: wrap;
+}
+.cs__addbookingbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 16px; border: 0; border-radius: 10px;
+  background: #1c2456; color: #fff; font: 700 .88rem 'Inter',sans-serif;
+  text-decoration: none; white-space: nowrap; flex: none; margin-left: auto;
+}
+.cs__addbookingbtn:hover { background: #28346a; }
+.cs__addbookingbtn:focus-visible { outline: 2px solid #f0b429; outline-offset: 2px; }
+
+/* ── Controls row: pills left · month nav right ── */
+.cs__controls {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 14px; flex: none; flex-wrap: wrap; min-width: 0;
+}
+
+/* Scrollable coach pills */
+.cs__pillgroup {
+  display: flex; align-items: center; gap: 6px;
+  flex: 0 1 auto; width: fit-content; max-width: 100%; min-width: 0;
+}
+.cs__pillscroll {
+  display: flex; align-items: center; gap: 6px;
+  overflow-x: auto; flex: 0 1 auto; min-width: 0;
+  scrollbar-width: thin; scrollbar-color: #d8dae8 #f7f8fc; padding: 2px 0;
+}
+.cs__pillscroll::-webkit-scrollbar { height: 5px; }
+.cs__pillscroll::-webkit-scrollbar-track { background: #f7f8fc; }
+.cs__pillscroll::-webkit-scrollbar-thumb { background: #d8dae8; border-radius: 4px; }
+.cs__coachpill {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 20px; flex: none;
+  border: 1.5px solid #dde1ef; background: #fff;
+  color: #1c2456; font: 600 .82rem 'Inter',sans-serif;
+  cursor: pointer; white-space: nowrap; transition: all .15s;
+}
+.cs__coachpill:hover { border-color: #c5cbe0; background: #f3f4f9; }
+.cs__coachpill.on { background: #1c2456; color: #fff; border-color: #1c2456; }
+.cs__coachpilldot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.cs__scrollarrow {
+  padding: 5px 10px; border-radius: 20px; flex: none;
+  border: 1.5px solid #dde1ef; background: #fff;
+  color: #1c2456; font-size: 1rem; cursor: pointer; line-height: 1;
+}
+.cs__scrollarrow:hover { background: #f3f4f9; }
+
+/* Month nav — right */
+.cs__monthnav {
+  display: flex; align-items: center; gap: 8px; flex: none;
+}
+.cs__mnavbtn {
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 1.5px solid #dde1ef; background: #fff;
+  color: #1c2456; font-size: 1.1rem; cursor: pointer;
+  display: grid; place-items: center; transition: background .15s;
+}
+.cs__mnavbtn:hover { background: #f3f4f9; }
+.cs__monthlabel {
+  font-size: .95rem; font-weight: 700; color: #1c2456;
+  white-space: nowrap; min-width: 190px; text-align: center;
+}
+.cs__legend {
+  display: flex; align-items: center; gap: 14px;
+  color: #6b7494; font-size: .72rem; white-space: nowrap;
+}
+.cs__legend span { display: inline-flex; align-items: center; gap: 5px; }
+.cs__legenddot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.cs__legenddot--available { background: #32835a; }
+.cs__legenddot--booked { background: #6573a6; }
+
+/* ── Calendar wrapper — fills remaining height ── */
+.cs__calendar {
+  flex: none; display: flex; flex-direction: column;
+  background: #fff; border: 1.5px solid #eaecf4;
+  border-radius: 12px; overflow: hidden;
+  min-width: 0;
+}
+.cs__calendarfooter {
+  display: flex; justify-content: flex-end; align-items: center;
+  padding: 8px 4px 0; flex: none;
+}
+
+/* Single horizontal scroll container — keeps header & body columns in sync */
+.cs__calscroll {
+  flex: none; display: flex; flex-direction: column;
+  overflow-x: auto; overflow-y: hidden; min-width: 0;
+  scrollbar-width: thin; scrollbar-color: #d8dae8 #f7f8fc;
+}
+.cs__calscroll::-webkit-scrollbar { height: 8px; }
+.cs__calscroll::-webkit-scrollbar-track { background: #f7f8fc; }
+.cs__calscroll::-webkit-scrollbar-thumb { background: #aeb5cc; border-radius: 4px; }
+
+/* Fixed column layout: 80px time + 7 equal date cols */
+.cs__calhead,
+.cs__calrow {
+  display: grid;
+  grid-template-columns: 76px repeat(7, minmax(100px, 1fr));
+  min-width: 850px;
+  width: 100%;
+}
+
+/* Fixed header */
+.cs__calhead {
+  background: #f7f8fc; border-bottom: 1.5px solid #eaecf4;
+  flex: none;
+}
+
+.cs__timecol {
+  padding: 12px 10px;
+  font-size: .62rem; font-weight: 700; color: #8a94b8;
+  text-transform: uppercase; letter-spacing: .06em;
+  border-right: 1px solid #eaecf4;
+}
+.cs__daycol {
+  padding: 8px 6px; text-align: center;
+  border-right: 1px solid #eaecf4;
+}
+.cs__daycol:last-child { border-right: none; }
+.cs__daycol.today { background: #fffbe6; }
+.cs__dayselect {
+  display: flex; flex-direction: column; align-items: center;
+  width: 100%; padding: 2px 0; border: 0; border-radius: 8px;
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.cs__dayselect:hover:not(:disabled) { background: #f0f2f8; }
+.cs__dayselect.selected { background: #fef3c7; }
+.cs__dayselect:disabled { cursor: default; opacity: .5; }
+.cs__dayselect:focus-visible { outline: 2px solid #f0b429; outline-offset: 1px; }
+.cs__caldayname {
+  display: block; font-size: .6rem; font-weight: 700; color: #8a94b8;
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px;
+}
+.cs__daycol.today .cs__caldayname { color: #7a5500; }
+.cs__daynum {
+  font-size: 1.1rem; font-weight: 800; color: #1c2456; display: block;
+}
+.cs__daycol.today .cs__daynum {
+  color: #1c2456;
+}
+
+/* Scrollable body — vertical only */
+.cs__calbody {
+  flex: none; overflow-y: auto; max-height: 520px;
+  scrollbar-width: thin; scrollbar-color: #d8dae8 #f7f8fc;
+  min-width: 850px;
+}
+.cs__calbody::-webkit-scrollbar { width: 6px; }
+.cs__calbody::-webkit-scrollbar-track { background: #f7f8fc; }
+.cs__calbody::-webkit-scrollbar-thumb { background: #d8dae8; border-radius: 4px; }
+
+.cs__calrow {
+  border-top: 1px solid #f0f1f7;
+  min-height: 56px;
+}
+.cs__timecell {
+  padding: 10px 10px 0;
+  font-size: .72rem; font-weight: 600; color: #8a94b8;
+  border-right: 1px solid #eaecf4;
+  white-space: nowrap;
+}
+.cs__cell {
+  border-right: 1px solid #f0f1f7; padding: 4px 5px;
+  display: flex; flex-direction: column; gap: 3px;
+  min-height: 56px;
+}
+.cs__cell:last-child { border-right: none; }
+.cs__cell.today { background: #fffef5; }
+
+/* Booking chip */
+.cs__bookchip {
+  display: flex; align-items: flex-start; gap: 5px;
+  border-radius: 6px; padding: 5px 7px;
+  font-size: .75rem; line-height: 1.3;
+}
+.cs__bookchip--available {
+  align-items: center;
+  background: #e8f4ec;
+  border: 1px solid #c9e2d0;
+  color: #286440;
+  cursor: default;
+}
+.cs__bookchip--available .cs__bookdot { background: #32835a; }
+.cs__bookchip--available .cs__booktime { color: #286440; }
+.cs__bookdot  { width: 7px; height: 7px; border-radius: 50%; flex: none; margin-top: 3px; }
+.cs__bookbody { display: flex; flex-direction: column; }
+.cs__bookname { font-weight: 700; font-size: .72rem; }
+.cs__booktime { font-size: .62rem; opacity: .8; margin-top: 1px; }
+
+/* Misc */
+.cs__alert { padding: 10px 16px; border-radius: 9px; background: #fde8e6; border: 1px solid #f1a9a1; color: #8a1f14; font-size: .88rem; margin-bottom: 12px; flex: none; }
+.cs__muted  { color: #6b7494; font-size: .88rem; flex: none; }
+.cs__link   { font-weight: 600; color: #1c2456; text-decoration: underline; }
+.cs__empty  { background: #fff; border: 1px solid #eaecf4; border-radius: 12px; padding: 28px; text-align: center; color: #6b7494; flex: none; }
+
+/* Booking chip — clickable */
+.cs__bookchip--clickable { cursor: pointer; transition: filter .15s; }
+.cs__bookchip--clickable:hover { filter: brightness(.92); }
+
+/* ── Slot detail overlay ── */
+.cs__overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(10,14,40,0.55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; animation: cs-fade .2s ease;
+}
+@keyframes cs-fade { from { opacity: 0; } }
+.cs__slotdetail {
+  background: #fff; border-radius: 18px;
+  width: 100%; max-width: 360px; padding: 26px 28px;
+  box-shadow: 0 24px 60px rgba(10,14,40,.3);
+  animation: cs-rise .22s ease;
+}
+@keyframes cs-rise { from { opacity: 0; transform: translateY(12px); } }
+.cs__slotdetailhead {
+  display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px;
+}
+.cs__slotdetailicon {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: grid; place-items: center; flex: none;
+}
+.cs__slotdetailtitle { font-size: .95rem; font-weight: 800; color: #1c2456; }
+.cs__slotdetailsub   { font-size: .74rem; color: #8a94b8; margin-top: 3px; }
+.cs__slotdetailclose {
+  background: #f0f2f8; border: none; border-radius: 50%;
+  width: 28px; height: 28px; display: grid; place-items: center;
+  font-size: 1rem; color: #1c2456; cursor: pointer; flex: none; margin-left: auto;
+}
+.cs__slotdetailclose:hover { background: #e0e3ef; }
+.cs__slotdetailrows {
+  border: 1.5px solid #e8eaf2; border-radius: 10px;
+  overflow: hidden; margin-bottom: 16px;
+}
+.cs__slotdetailrow {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px; border-bottom: 1px solid #f0f1f7; font-size: .85rem;
+}
+.cs__slotdetailrow:last-child { border-bottom: none; }
+.cs__slotdetailrow span { color: #8a94b8; font-weight: 500; }
+.cs__slotdetailrow b    { color: #1c2456; font-weight: 700; }
+.cs__detailbadge { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 20px; padding: 3px 10px; }
+.cs__detailbadge--booked { background: #dde4f7; color: #3730a3; }
+.cs__slotdetailbtn {
+  width: 100%; background: #1c2456; color: #fff; border: none;
+  border-radius: 9px; padding: 11px;
+  font: 700 .88rem 'Inter',sans-serif; cursor: pointer; transition: background .15s;
+}
+.cs__slotdetailbtn:hover { background: #28346a; }
+
+@media (max-width: 800px) {
+  .cs__monthnav { margin-left: auto; }
+  .cs__legend { margin-left: 0; }
+}
+.cs__overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(10,14,40,0.55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; animation: cs-fade .2s ease;
+}
+@keyframes cs-fade { from { opacity: 0; } }
+
+.cs__slotdetail {
+  background: #fff; border-radius: 18px;
+  width: 100%; max-width: 360px; padding: 26px 28px;
+  box-shadow: 0 24px 60px rgba(10,14,40,.3);
+  animation: cs-rise .22s ease;
+}
+@keyframes cs-rise { from { opacity: 0; transform: translateY(12px); } }
+
+.cs__slotdetailhead {
+  display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px;
+}
+.cs__slotdetailicon {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: grid; place-items: center; flex: none;
+}
+.cs__slotdetailtitle { font-size: .95rem; font-weight: 800; color: #1c2456; }
+.cs__slotdetailsub   { font-size: .74rem; color: #8a94b8; margin-top: 3px; }
+.cs__slotdetailclose {
+  background: #f0f2f8; border: none; border-radius: 50%;
+  width: 28px; height: 28px; display: grid; place-items: center;
+  font-size: 1rem; color: #1c2456; cursor: pointer; flex: none; margin-left: auto;
+}
+.cs__slotdetailclose:hover { background: #e0e3ef; }
+
+.cs__slotdetailrows {
+  border: 1.5px solid #e8eaf2; border-radius: 10px;
+  overflow: hidden; margin-bottom: 16px;
+}
+.cs__slotdetailrow {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px; border-bottom: 1px solid #f0f1f7; font-size: .85rem;
+}
+.cs__slotdetailrow:last-child { border-bottom: none; }
+.cs__slotdetailrow span { color: #8a94b8; font-weight: 500; }
+.cs__slotdetailrow b    { color: #1c2456; font-weight: 700; }
+
+.cs__detailbadge { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 20px; padding: 3px 10px; }
+.cs__detailbadge--booked { background: #dde4f7; color: #3730a3; }
+
+.cs__slotdetailbtn {
+  width: 100%; background: #1c2456; color: #fff; border: none;
+  border-radius: 9px; padding: 11px;
+  font: 700 .88rem 'Inter',sans-serif; cursor: pointer; transition: background .15s;
+}
+.cs__slotdetailbtn:hover { background: #28346a; }
