@@ -1,0 +1,66 @@
+.an__wrap { position: relative; }
+
+.an__bell {
+  position: relative; width: 40px; height: 40px; border-radius: 10px;
+  border: 1px solid #e4e7f0; background: #fff;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.an__bell:hover { background: #f7f8fc; border-color: #c5cbe0; box-shadow: 0 2px 8px rgba(28,36,86,.08); }
+
+.an__dot {
+  position: absolute; top: 8px; right: 9px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #e5484d; border: 2px solid #fff;
+  animation: an-pulse 2s ease-in-out infinite;
+}
+@keyframes an-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(229,72,77,.4); }
+  50%      { box-shadow: 0 0 0 4px rgba(229,72,77,0); }
+}
+
+.an__panel {
+  position: absolute; top: calc(100% + 10px); right: 0;
+  width: min(320px, calc(100vw - 32px)); max-width: calc(100vw - 32px);
+  max-height: min(420px, calc(100vh - 110px)); box-sizing: border-box;
+  background: #fff; border: 1px solid #e4e7f0; border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(28,36,86,.14); z-index: 200;
+  overflow-x: hidden; overflow-y: auto;
+  animation: an-drop .2s ease;
+}
+@keyframes an-drop { from { opacity:0; transform: translateY(-6px); } }
+
+.an__panelhead {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px 12px; border-bottom: 1px solid #eaecf4;
+  font-size: .9rem; font-weight: 700; color: #1c2456;
+}
+.an__count {
+  background: #e5484d; color: #fff; border-radius: 20px;
+  padding: 2px 8px; font-size: .72rem; font-weight: 700;
+}
+.an__loading { padding: 18px; color: #9aa5c0; font-size: .85rem; text-align: center; }
+
+.an__item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 13px 18px; border-bottom: 1px solid #f3f4f8;
+  transition: background .15s;
+}
+.an__item:last-child { border-bottom: none; }
+.an__item:hover { background: #f8f9fd; }
+
+.an__itemicon {
+  width: 30px; height: 30px; border-radius: 8px; flex: none;
+  display: grid; place-items: center; margin-top: 1px;
+}
+.an__item--booking .an__itemicon  { background: #eff3ff; color: #1c2456; }
+.an__item--attention .an__itemicon { background: #fff7ed; color: #c05621; }
+.an__item--payment .an__itemicon  { background: #f0fdf4; color: #14683a; }
+.an__item--empty .an__itemicon    { background: #f0fdf4; color: #14683a; }
+
+.an__itemtext { font-size: .85rem; font-weight: 600; color: #1c2456; line-height: 1.4; }
+.an__itemsub  { font-size: .75rem; color: #8a94b8; margin-top: 2px; line-height: 1.4; }
+
+@media (max-width: 480px) {
+  .an__panel { width: min(320px, calc(100vw - 32px)); }
+}
