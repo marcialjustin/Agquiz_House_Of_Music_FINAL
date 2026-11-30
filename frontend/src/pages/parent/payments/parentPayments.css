@@ -1,0 +1,87 @@
+.ppay { padding: 32px 40px; width: 100%; box-sizing: border-box; }
+.ppay h1 { font-size: 1.75rem; font-weight: 800; color: #1c2456; margin: 0; letter-spacing: -.02em; }
+.ppay__sub { color: #9a9aaa; font-size: .88rem; margin: 4px 0 20px; }
+.ppay__alert { color: #991b1b; font-size: .85rem; }
+.ppay__muted { color: #9a9aaa; font-size: .88rem; }
+
+/* Stats — same as student */
+.ppay__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+.ppay__stat { background: #fff; border-radius: 12px; padding: 16px 20px; }
+.ppay__statlabel { font-size: .72rem; color: #f5a623; font-weight: 600; margin-bottom: 4px; }
+.ppay__statval { font-size: 1.6rem; font-weight: 800; color: #1c2456; }
+.ppay__stathint { font-size: .75rem; color: #9a9aaa; margin-top: 2px; }
+
+/* Section */
+.ppay__section { background: #fff; border-radius: 12px; padding: 20px 24px; }
+.ppay__sectiontitle { font-size: 1rem; font-weight: 700; color: #1c2456; margin-bottom: 14px; }
+
+/* Filters */
+.ppay__filters { display: flex; gap: 8px; margin-bottom: 16px; }
+.ppay__filter { padding: 7px 20px; border-radius: 20px; border: 1.5px solid #d8c8b4; background: #fff; color: #1c2456; font-weight: 600; font-size: .85rem; cursor: pointer; }
+.ppay__filter.on { background: #f5c842; border-color: #f5c842; }
+
+/* Table — same layout as student with a child column */
+.ppay__table { --ppay-row-height: 70px; border: 1.5px solid #f0ebe2; border-radius: 10px; overflow: hidden; }
+.ppay__thead {
+  display: grid; grid-template-columns: 36px 1fr 130px 100px;
+  padding: 10px 16px; background: #fffbe6;
+  font-size: .72rem; font-weight: 700; color: #9a9aaa;
+  text-transform: uppercase; letter-spacing: .06em; gap: 12px;
+}
+.ppay__row {
+  display: grid; grid-template-columns: 36px 1fr 130px 100px;
+  align-items: center; padding: 14px 16px; min-height: var(--ppay-row-height);
+  box-sizing: border-box; border-top: 1px solid #f0ebe2; gap: 12px;
+}
+.ppay__row:hover { background: #fffdf8; }
+.ppay__row--placeholder { pointer-events: none; }
+.ppay__row--placeholder:hover { background: transparent; }
+.ppay__avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .72rem; color: #1c2456; flex: none; }
+.ppay__row b { display: block; font-size: .88rem; color: #1c2456; }
+.ppay__row small { color: #9a9aaa; font-size: .78rem; }
+.ppay__amount { font-size: .9rem; font-weight: 600; color: #1c2456; }
+.ppay__badge { display: inline-block; padding: 5px 14px; border-radius: 6px; font-size: .78rem; font-weight: 600; }
+.ppay__badge--paid   { border: 1.5px solid #1c2456; color: #1c2456; background: transparent; }
+.ppay__badge--unpaid { border: 1.5px solid #d8c8b4; color: #9a9aaa; background: transparent; }
+.ppay__empty {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 350px; box-sizing: border-box;
+  color: #9a9aaa; font-size: .85rem;
+  padding: 16px; margin: 0;
+}
+.ppay__pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+.ppay__paginfo { color: #9a9aaa; font-size: .78rem; }
+.ppay__pagbtns { display: flex; gap: 6px; }
+.ppay__pagbtn {
+  width: 30px; height: 30px; border: 1px solid #e8d8c4; border-radius: 7px;
+  background: #fff; color: #1c2456; font-size: 1rem; cursor: pointer;
+}
+.ppay__pagbtn:disabled { color: #b7b3ae; background: #f7f5f2; cursor: default; }
+
+/* How paying works sidebar */
+.ppay__layout { display: grid; grid-template-columns: 1fr 260px; gap: 20px; align-items: start; }
+.ppay__how { background: #fff; border-radius: 12px; padding: 20px; border: 1px solid #f0ebe2; position: sticky; top: 80px; }
+.ppay__howtitle { font-size: .92rem; font-weight: 700; color: #1c2456; margin-bottom: 16px; }
+.ppay__howrow { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #f7f2ec; }
+.ppay__howrow:first-of-type { padding-top: 0; }
+.ppay__howrow:last-child { border-bottom: none; padding-bottom: 0; }
+.ppay__hownum { width: 26px; height: 26px; border-radius: 50%; background: #f5c842; color: #1c2456; display: grid; place-items: center; font-weight: 800; font-size: .78rem; flex: none; margin-top: 2px; }
+.ppay__howrow b { display: block; font-size: .85rem; color: #1c2456; font-weight: 700; margin-bottom: 2px; }
+.ppay__howrow p { font-size: .75rem; color: #9a9aaa; margin: 0; line-height: 1.5; }
+
+@media (max-width: 860px) {
+  .ppay { padding: 20px; }
+  .ppay__layout { grid-template-columns: 1fr; }
+  .ppay__how { position: static; }
+  .ppay__stats { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .ppay { padding: 20px 14px; }
+  .ppay__section { padding: 16px 12px; }
+  .ppay__stats { grid-template-columns: 1fr; }
+  .ppay__thead,
+  .ppay__row { grid-template-columns: 30px minmax(0, 1fr) 74px 64px; gap: 7px; padding-right: 9px; padding-left: 9px; }
+  .ppay__badge { padding: 4px 6px; font-size: .7rem; }
+  .ppay__row small { display: block; }
+}
