@@ -1,4 +1,5 @@
 const authService = require('../../services/auth/authService');
+const inviteService = require('../../services/auth/inviteService');
 const passwordResetService = require('../../services/auth/passwordResetService');
 
 exports.signup = async (req, res, next) => {
@@ -52,4 +53,13 @@ exports.updateProfile = async (req, res, next) => {
     const user = await authService.updateProfileEmail(req.user.id, req.body.email);
     res.json({ success: true, user });
   } catch (err) { next(err); }
+};
+
+// Coach opens an invite link
+exports.inviteInfo = async (req, res, next) => {
+  try { res.json({ success: true, ...(await inviteService.inviteInfo(req.params.token)) }); } catch (err) { next(err); }
+};
+
+exports.acceptInvite = async (req, res, next) => {
+  try { res.json({ success: true, ...(await inviteService.acceptInvite(req.params.token, req.body.password)) }); } catch (err) { next(err); }
 };

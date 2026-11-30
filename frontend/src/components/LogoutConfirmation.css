@@ -1,0 +1,36 @@
+.logout-confirm__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10,14,40,.55);
+}
+.logout-confirm__dialog {
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  padding: 24px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(10,14,40,.3);
+  color: #1c2456;
+}
+.logout-confirm__dialog h2 { margin: 0; color: #1c2456; font-size: 1.15rem; }
+.logout-confirm__dialog p { margin: 5px 0 0; color: #8a94b8; font-size: .85rem; }
+.logout-confirm__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+.logout-confirm__button {
+  min-width: 88px;
+  padding: 9px 15px;
+  border: 1px solid #dde1ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #1c2456;
+  font: 600 .84rem 'Inter',system-ui,sans-serif;
+  cursor: pointer;
+}
+.logout-confirm__button:hover { background: #f3f4f9; }
+.logout-confirm__button--primary { border-color: #1c2456; background: #1c2456; color: #fff; }
+.logout-confirm__button--primary:hover { background: #28346a; }
+.logout-confirm__button:focus-visible { outline: 2px solid #f0b429; outline-offset: 2px; }

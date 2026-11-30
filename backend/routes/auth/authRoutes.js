@@ -20,4 +20,7 @@ router.post('/reset-password', validatePasswordReset, authController.resetPasswo
 router.get('/me', requireAuth, authController.me);
 router.patch('/profile', requireAuth, requireRole('student', 'parent'), validateProfile, authController.updateProfile);
 
+router.get('/invite/:token', authController.inviteInfo);
+router.post('/invite/:token', validateNewPassword, authController.acceptInvite);
+
 module.exports = router;
