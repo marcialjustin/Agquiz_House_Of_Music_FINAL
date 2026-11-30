@@ -1,0 +1,44 @@
+.pn__wrap { position: relative; display: flex; align-items: center; }
+.pn__bell {
+  position: relative; width: 38px; height: 38px; border-radius: 10px;
+  border: 1.5px solid #e8d8c4; background: #fff;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.pn__bell:hover { background: #fffbe6; border-color: #f5c842; }
+.pn__dot {
+  position: absolute; top: 7px; right: 7px; width: 9px; height: 9px;
+  border-radius: 50%; background: #e5484d; border: 2px solid #fff;
+}
+.pn__panel {
+  position: absolute; top: calc(100% + 10px); right: 0;
+  width: min(320px, calc(100vw - 32px)); max-width: calc(100vw - 32px);
+  max-height: min(420px, calc(100vh - 110px)); box-sizing: border-box;
+  overflow-x: hidden; overflow-y: auto; z-index: 200;
+  background: #fff; border: 1px solid #e8d8c4; border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(28,36,86,.12);
+}
+.pn__panelhead {
+  position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px 12px; border-bottom: 1px solid #f0ebe2;
+  background: #fff; color: #1c2456; font-size: .9rem;
+}
+.pn__count { padding: 2px 8px; border-radius: 20px; background: #e5484d; color: #fff; font-size: .72rem; }
+.pn__loading { padding: 18px; color: #9a9aaa; font-size: .85rem; text-align: center; }
+.pn__item {
+  display: flex; width: 100%; align-items: flex-start; gap: 10px;
+  padding: 12px 18px; border: 0; border-bottom: 1px solid #f7f2ec;
+  background: #fff; text-align: left; cursor: pointer;
+}
+.pn__item:last-child { border-bottom: 0; }
+.pn__item:hover { background: #fffdf8; }
+.pn__icon { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 8px; }
+.pn__item--lesson .pn__icon { background: #eff3ff; color: #1c2456; }
+.pn__item--empty .pn__icon { background: #f0fdf4; color: #14683a; }
+.pn__copy { display: grid; gap: 3px; }
+.pn__text { color: #1c2456; font-size: .83rem; font-weight: 600; line-height: 1.4; }
+.pn__sub { color: #9a9aaa; font-size: .74rem; }
+
+@media (max-width: 480px) {
+  .pn__panel { width: min(320px, calc(100vw - 32px)); }
+}
